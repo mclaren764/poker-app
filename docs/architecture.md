@@ -2,9 +2,9 @@
 
 ## Recommended stack
 
-The application should be built as an offline-first local browser app:
+The application should be built as an offline-first local desktop/web hybrid:
 
-- React + TypeScript + Vite for the browser UI.
+- Electron + React + TypeScript + Vite for the desktop shell and UI.
 - SQLite for local persistence of tournaments, players, blind structures, backgrounds, and organizer accounts.
 - WebSocket or Socket.IO for live synchronization between the organizer panel and the audience screen over localhost or LAN.
 - Framer Motion or CSS animations for future transitions, level-change effects, and visual polish.
@@ -68,4 +68,4 @@ The organizer panel is the control surface for staff:
 2. Build the React organizer panel forms and controls.
 3. Replace `InMemoryTournamentRepository` with SQLite persistence.
 4. Add a local WebSocket server and connect it to `LocalNetworkSyncService`.
-5. Add fullscreen/kiosk-friendly browser display mode for the audience screen.
+5. Package the application with Electron and enable fullscreen audience display.
