@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poker App — browser prototype</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="screen" id="screen">
+        <div class="timer-stack">
+          <article class="small-card">
+            <span>Поздняя регистрация</span>
+            <strong id="lateRegistration">00:00</strong>
+          </article>
+          <article class="small-card">
+            <span>До перерыва</span>
+            <strong id="breakTimer">00:00</strong>
+          </article>
+        </div>
+
+        <section class="hero">
+          <p class="title" id="title">Дип стэк дабл рейтинг</p>
+          <p class="level" id="levelLabel">Уровень 10</p>
+          <p class="caption">Текущие блайнды</p>
+          <h1 id="currentBlinds">1 500 / 3 000</h1>
+          <h2 id="ante">АНТЕ 3 000</h2>
+          <p class="caption">Следующий уровень</p>
+          <h3 id="nextBlinds">2 000 / 4 000</h3>
+          <div class="main-timer" id="levelTimer">15:00</div>
+          <div class="status" id="status">Ожидание старта</div>
+        </section>
+
+        <aside class="players-card">
+          <h2>В игре сейчас</h2>
+          <p id="activeCount">0 игроков</p>
+          <div id="players"></div>
+        </aside>
+
+        <footer class="stats">
+          <div><span>Участники</span><strong id="totalParticipants">0</strong></div>
+          <div><span>Осталось</span><strong id="activeParticipants">0</strong></div>
+          <div><span>Средний стек</span><strong id="averageStack">0</strong></div>
+          <div><span>Общий пул</span><strong id="totalPool">0</strong></div>
+        </footer>
+      </section>
+
+      <aside class="admin">
+        <h2>Панель организатора</h2>
+        <p class="hint">Это браузерный прототип для локального тестирования без интернета.</p>
+
+        <label>
+          Название турнира
+          <input id="titleInput" value="Дип стэк дабл рейтинг" />
+        </label>
+        <label>
+          Общий пул
+          <input id="poolInput" type="number" value="2950000" min="0" />
+        </label>
+        <label>
+          Фон экрана, CSS background
+          <input id="backgroundInput" placeholder="linear-gradient(...) или url(...)" />
+        </label>
+
+        <div class="actions">
+          <button id="startButton">Старт</button>
+          <button id="pauseButton">Пауза</button>
+          <button id="advanceButton">Следующий уровень</button>
+          <button id="finishButton" class="danger">Закончить</button>
+        </div>
+
+        <h3>Добавить игрока</h3>
+        <div class="grid-2">
+          <input id="playerNameInput" placeholder="Имя" />
+          <input id="playerPointsInput" type="number" placeholder="Очки" min="0" />
+        </div>
+        <button id="addPlayerButton">Добавить игрока</button>
+
+        <h3>Игроки</h3>
+        <div id="adminPlayers" class="admin-players"></div>
+      </aside>
+    </main>
+
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>
