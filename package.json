@@ -1,0 +1,13 @@
+{
+  "name": "poker-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "start": "npm run dev",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {}
+}
